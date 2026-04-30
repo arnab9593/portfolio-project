@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arnab Pal | Space & Data Engineer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Imported Space Mono for that typewriter / sci-fi terminal vibe */
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap');
+        
+        body { 
+            font-family: 'Space Mono', monospace; 
+            background-color: #05010f; /* Deep galactic space black/purple */
+            color: #e5e7eb; 
+            
+            /* Galaxy & Nebula Background (Static stars removed) */
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(88, 28, 135, 0.35) 0%, transparent 40%), /* Purple nebula */
+                radial-gradient(circle at 85% 30%, rgba(30, 58, 138, 0.4) 0%, transparent 50%); /* Blue nebula */
+                
+            background-attachment: fixed;
+            overflow-x: hidden; /* Prevent horizontal scroll bar during animations */
+            cursor: default; /* Keep default cursor underneath the rocket */
+        }
+        
+        .nav-link { transition: color 0.3s ease; }
+        .nav-link:hover { color: #38bdf8; text-shadow: 0 0 8px rgba(56, 189, 248, 0.5); }
+        
+        /* Glassmorphism cards with neon glow on hover */
+        .card { 
+            background: rgba(17, 17, 17, 0.6); 
+            backdrop-filter: blur(10px);
+            border: 1px solid #1f2937; 
+            transition: all 0.3s ease; 
+        }
+        .card:hover { 
+            border-color: #a855f7; 
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.2); 
+            transform: translateY(-5px); 
+        }
+        
+        /* Styled tags to look like terminal badges */
+        .skill-tag { 
+            background: rgba(15, 23, 42, 0.8); 
+            border: 1px solid #4c1d95; /* Deep purple border */
+            color: #c084fc; /* Purple text */
+            padding: 4px 12px; 
+            border-radius: 4px; 
+            font-size: 0.75rem; 
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        /* Custom Blink Animation for the Terminal Cursor */
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .animate-blink {
+            animation: blink 1s step-end infinite;
+        }
+
+        /* Scroll Reveal Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); /* Smooth snap-into-place easing */
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dynamic Twinkling Stars */
+        #star-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0; /* Keeps stars behind your content */
+        }
+
+        .dynamic-star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.8);
+            animation: twinkle linear forwards;
+        }
+
+        @keyframes twinkle {
+            0% { opacity: 0; transform: scale(0.5); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0; transform: scale(0.5); }
+        }
+
+        /* Rocket Navigation Element */
+        #rocket-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            font-size: 28px;
+            pointer-events: none; 
+            z-index: 10000;
+            filter: drop-shadow(0 0 10px rgba(255, 100, 0, 0.6)); 
+        }
+
+        /* Rocket Exhaust Particle Styles */
+        .exhaust-particle {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255,255,255,0.9) 0%, rgba(240,240,255,0.7) 30%, rgba(150,150,150,0.3) 70%, transparent 100%);
+            z-index: 9999; 
+            animation: exhaust-fade 0.8s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+        }
+
+        @keyframes exhaust-fade {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(2.5);
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500 selection:text-white">
+
+    <div id="star-container"></div>
+
+    <div id="rocket-cursor">🚀</div>
+
+    <div class="sticky top-0 z-50 bg-[#05010f]/80 backdrop-blur-md border-b border-gray-800">
+        <nav class="flex justify-between items-center px-6 md:px-8 py-4 max-w-6xl mx-auto">
+            <a href="#" class="text-xl font-bold tracking-tighter text-blue-400 hover:text-blue-300 transition-colors">
+                Arnab Pal<span class="text-white"> 🤗</span>
+            </a>
+            
+            <div class="hidden md:flex space-x-6 text-sm font-bold tracking-tight">
+                <a href="#skills" class="nav-link">SKILLS</a>
+                <a href="#experience" class="nav-link">EXPERIENCE</a>
+                <a href="#projects" class="nav-link">PROJECTS</a>
+                <a href="https://drive.google.com/file/d/1Rm4hp428mcbQiTfPavJOFRjRhN6Gmn6b/view?usp=drive_link" target="_blank" class="nav-link text-blue-400">RESUME <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>
+            </div>
+
+            <button id="mobile-menu-btn" class="block md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i class="fas fa-bars text-2xl"></i>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-[#0a0a0a] border-b border-gray-800 shadow-lg">
+            <div class="flex flex-col items-center py-5 space-y-5 text-sm font-bold tracking-tight">
+                <a href="#experience" class="nav-link mobile-link">EXPERIENCE</a>
+                <a href="#skills" class="nav-link mobile-link">SKILLS</a>
+                <a href="#projects" class="nav-link mobile-link">PROJECTS</a>
+                <a href="https://drive.google.com/file/d/1Rm4hp428mcbQiTfPavJOFRjRhN6Gmn6b/view?usp=drive_link" target="_blank" class="nav-link mobile-link text-blue-400">RESUME <i class="fas fa-external-link-alt ml-1 text-xs"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <header class="max-w-5xl mx-auto py-20 px-4 pt-32">
+        <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+            
+            <div class="flex-shrink-0 relative group">
+                <div class="absolute inset-0 bg-purple-500 rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
+                <img 
+                    src="arnab-pal-recent.jpg" 
+                    alt="Arnab Pal" 
+                    class="relative w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border-2 border-purple-900/50 shadow-[0_0_30px_rgba(88,28,135,0.4)]"
+                >
+            </div>
+            
+            <div class="text-center md:text-left flex-1">
+                <h1 class="text-4xl md:text-5xl font-bold mb-4 text-white tracking-tighter">
+                    <span id="type-title"></span><span class="text-blue-500 animate-blink">_</span>
+                </h1>
+                
+                <p id="type-desc" class="text-base md:text-lg text-gray-400 mb-6 leading-relaxed min-h-[120px] md:min-h-[90px]"></p>
+                
+                <div class="flex justify-center md:justify-start space-x-6 mt-8">
+                    <div class="reveal" style="transition-delay: 800ms;">
+                        <a href="https://github.com/arnab9593" target="_blank" class="inline-block text-2xl text-gray-500 hover:text-purple-400 hover:shadow-[0_0_10px_#a855f7] transition-all hover:-translate-y-1 transform duration-200"><i class="fab fa-github"></i></a>
+                    </div>
+                    <div class="reveal" style="transition-delay: 1000ms;">
+                        <a href="https://www.linkedin.com/in/arnab-pal-71248b155/" target="_blank" class="inline-block text-2xl text-gray-500 hover:text-purple-400 hover:shadow-[0_0_10px_#a855f7] transition-all hover:-translate-y-1 transform duration-200"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                    <div class="reveal" style="transition-delay: 1200ms;">
+                        <a href="mailto:arnabpal679@gmail.com" class="inline-block text-2xl text-gray-500 hover:text-purple-400 hover:shadow-[0_0_10px_#a855f7] transition-all hover:-translate-y-1 transform duration-200"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </header>
+
+    <section id="skills" class="max-w-6xl mx-auto py-16 px-4 scroll-mt-20">
+        <h2 class="text-2xl font-bold mb-10 text-center tracking-widest text-white reveal">TECHNICAL_SKILLS</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="card p-6 rounded-lg reveal">
+                <h3 class="text-purple-400 font-bold mb-4 text-sm tracking-wider"><i class="fas fa-database mr-2"></i>DATA_ENGINEERING</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-tag">Python</span> 
+                    <span class="skill-tag">PySpark</span> 
+                    <span class="skill-tag">Pandas</span>
+                    <span class="skill-tag">SQL</span>
+                    <span class="skill-tag">ETL</span>
+                    <span class="skill-tag">AWS Glue</span>                 
+                    <span class="skill-tag">S3 Data Lakes</span> 
+                </div>
+            </div>
+            <div class="card p-6 rounded-lg reveal" style="transition-delay: 100ms;">
+                <h3 class="text-purple-400 font-bold mb-4 text-sm tracking-wider"><i class="fas fa-brain mr-2"></i>ARTIFICIAL_INTELLIGENCE</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-tag">RAG Systems</span> 
+                    <span class="skill-tag">AWS Bedrock</span>
+                    <span class="skill-tag">Vector Search</span> 
+                    <span class="skill-tag">LLMs</span>
+                    <span class="skill-tag">OpenAI API</span> 
+                    <span class="skill-tag">LangChain</span>
+                </div>
+            </div>
+            <div class="card p-6 rounded-lg reveal" style="transition-delay: 200ms;">
+                <h3 class="text-purple-400 font-bold mb-4 text-sm tracking-wider"><i class="fas fa-cloud mr-2"></i>CLOUD_&_DEVOPS</h3>
+                <div class="flex flex-wrap gap-2">
+                    <span class="skill-tag">AWS Lambda</span> 
+                    <span class="skill-tag">Step Functions</span>
+                    <span class="skill-tag">EventBridge</span> 
+                    <span class="skill-tag">DynamoDB</span>
+                    <span class="skill-tag">Azure</span> 
+                    <span class="skill-tag">Docker</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="max-w-4xl mx-auto py-16 px-4 scroll-mt-20">
+        <h2 class="text-2xl font-bold mb-10 text-center tracking-widest text-white reveal">WORK_EXPERIENCE</h2>
+        <div class="flex flex-col gap-8">
+            
+            <div class="card p-6 md:p-8 rounded-xl flex flex-col gap-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Bristol Myers Squibb</h3>
+                            <p class="text-purple-400 font-bold text-sm">Data Analyst 1</p>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right text-xs md:text-sm text-gray-500">
+                        <p class="font-bold text-gray-400"><i class="far fa-calendar-alt w-4"></i> DEC 2023 – PRESENT</p>
+                        <p class="mt-1"><i class="fas fa-map-marker-alt w-4"></i> Hyderabad, TS</p>
+                    </div>
+                </div>
+                <p class="list-disc list-outside ml-5 text-gray-300 text-sm space-y-3 leading-relaxed">
+                    At Bristol Myers Squibb, I architected enterprise-scale <strong class="text-white">ETL pipelines</strong> using <strong class="text-white">AWS Glue</strong> and <strong class="text-white">PySpark</strong> to transform multi-format SFTP data into a curated <strong class="text-white">S3 data lake</strong>, while orchestrating fault-tolerant workflows through <strong class="text-white">Step Functions</strong> and <strong class="text-white">Lambda</strong>. I pioneered <strong class="text-white">generative AI</strong> solutions including a <strong class="text-white">RAG-based semantic search system</strong> that drastically reduced research time, and deployed an <strong class="text-white">AWS Bedrock AI Agent</strong> for real-time data validation. Additionally, I engineered multi-region metadata ingestion pipelines with <strong class="text-white">DynamoDB</strong> and <strong class="text-white">OpenSearch</strong> to power an AI-enriched enterprise data catalog.
+                </p>
+            </div>
+
+            <div class="card p-6 md:p-8 rounded-xl flex flex-col gap-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">The Automation Office</h3>
+                            <p class="text-purple-400 font-bold text-sm">Associate Software Engineer</p>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right text-xs md:text-sm text-gray-500">
+                        <p class="font-bold text-gray-400"><i class="far fa-calendar-alt w-4"></i> MAR 2023 – DEC 2023</p>
+                        <p class="mt-1"><i class="fas fa-map-marker-alt w-4"></i> Bengaluru, KA</p>
+                    </div>
+                </div>
+                <p class="list-disc list-outside ml-5 text-gray-300 text-sm space-y-3 leading-relaxed">
+                     I developed a MERN stack based <strong class="text-white">machine learning model preview application</strong> that accelerated model validation cycles and improved data quality for downstream systems. My work included designing automated data lifecycle and purging pipelines using <strong class="text-white">Azure Functions</strong>, which significantly reduced storage costs while ensuring compliance, and building <strong class="text-white">ETL pipelines</strong> that transformed <strong class="text-white">Azure Blob</strong> image metadata into analytics-ready datasets for ML model consumption.
+                </p>
+            </div>
+
+            <div class="card p-6 md:p-8 rounded-xl flex flex-col gap-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">PwC India</h3>
+                            <p class="text-purple-400 font-bold text-sm">System Engineer</p>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right text-xs md:text-sm text-gray-500">
+                        <p class="font-bold text-gray-400"><i class="far fa-calendar-alt w-4"></i> JUN 2021 – FEB 2022</p>
+                        <p class="mt-1"><i class="fas fa-map-marker-alt w-4"></i> Kolkata, WB</p>
+                    </div>
+                </div>
+                <p class="list-disc list-outside ml-5 text-gray-300 text-sm space-y-3 leading-relaxed">
+                    I deployed robust <strong class="text-white">Oracle Fusion Middleware</strong> platforms with <strong class="text-white">JDBC</strong> and <strong class="text-white">SFTP</strong> connectors for reliable cross-system data pipelines, implementing <strong class="text-white">Oracle MAA</strong> principles to maximize fault tolerance. I also developed front-end monitoring dashboards that provided real-time visibility into integration infrastructure health, enabling proactive incident management.
+                </p>
+            </div>
+
+            <div class="card p-6 md:p-8 rounded-xl flex flex-col gap-6 reveal">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-gray-800 pb-4">
+                    <div class="flex items-center gap-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Wipro Technologies</h3>
+                            <p class="text-purple-400 font-bold text-sm">Associate</p>
+                        </div>
+                    </div>
+                    <div class="text-left md:text-right text-xs md:text-sm text-gray-500">
+                        <p class="font-bold text-gray-400"><i class="far fa-calendar-alt w-4"></i> SEP 2020 – MAY 2021</p>
+                        <p class="mt-1"><i class="fas fa-map-marker-alt w-4"></i> Kolkata, WB</p>
+                    </div>
+                </div>
+                <p class="list-disc list-outside ml-5 text-gray-300 text-sm space-y-3 leading-relaxed">
+                    I executed <strong class="text-white">proactive incident management</strong> protocols to detect and resolve production errors swiftly, ensuring stable and reliable system operations across critical business applications.
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="projects" class="scroll-mt-20">
+        
+        <section class="max-w-6xl mx-auto py-16 px-4 border-t border-gray-800">
+            <h2 class="text-2xl font-bold mb-10 text-center tracking-widest text-white reveal">DEPLOYED_PROJECTS</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <div class="card p-8 rounded-xl flex flex-col gap-4 reveal">
+                    <h3 class="text-xl font-bold text-white">Semantic Document RAG</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Developed a Retrieval-Augmented Generation system using OpenAI and vector search to enable semantic querying of enterprise documentation. 
+                    </p>
+                    <div class="flex flex-wrap gap-2 mt-4">
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">VectorDB</span>
+                        <span class="skill-tag">OpenAI</span>
+                    </div>
+                    <a href="#" class="text-sm font-bold text-purple-400 hover:text-purple-300 mt-4 inline-block transition-colors"><i class="fas fa-satellite-dish mr-1"></i> View Implementation</a>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="max-w-6xl mx-auto pb-16 px-4 pt-4">
+            <h2 class="text-2xl font-bold mb-10 text-center tracking-widest text-white reveal">GITHUB_TELEMETRY</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="card p-6 rounded-xl flex justify-center items-center reveal">
+                    <img src="https://github-readme-stats.vercel.app/api?username=arnab9593&show_icons=true&hide_border=true&bg_color=00000000&title_color=a855f7&text_color=9ca3af&icon_color=38bdf8" alt="GitHub Stats" class="w-full max-w-[400px]">
+                </div>
+                <div class="card p-6 rounded-xl flex justify-center items-center reveal" style="transition-delay: 100ms;">
+                    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=arnab9593&layout=compact&hide_border=true&bg_color=00000000&title_color=a855f7&text_color=9ca3af" alt="Top Languages" class="w-full max-w-[400px]">
+                </div>
+            </div>
+
+            <div class="card p-6 rounded-xl flex flex-col justify-center items-center reveal overflow-hidden" style="transition-delay: 200ms;">
+                <h3 class="text-gray-400 text-sm mb-4 tracking-widest uppercase text-center">Contribution Heatmap</h3>
+                <img src="https://ghchart.rshah.org/a855f7/arnab9593" alt="Arnab's GitHub Contribution Box Chart" class="w-full max-w-4xl opacity-90 hover:opacity-100 transition-opacity">
+            </div>
+        </section>
+
+    </div>
+
+    <footer class="text-center py-12 border-t border-gray-800 mt-20 reveal">
+        <p class="text-gray-500 text-xs flex items-center justify-center gap-1 font-bold">
+            BUILT_WITH_GEMINI 
+            <img src="https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/google-gemini.png" alt="Gemini" class="h-3 w-auto opacity-70"> 
+            | ARNAB_PAL_2026
+        </p>
+    </footer>
+
+    <script>
+        // Hamburger Menu Logic
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+
+        // Typewriter Effect Logic
+        const titleText = "Hi, I'm Arnab";
+        const descText = "Software Engineer specialized in AWS Data Engineering and Generative AI. I architect scalable systems that transform raw data into intelligent enterprise operations.";
+        
+        const titleElement = document.getElementById('type-title');
+        const descElement = document.getElementById('type-desc');
+        
+        let titleIndex = 0;
+        let descIndex = 0;
+        const typeSpeed = 50; 
+        
+        function typeWriterTitle() {
+            if (titleIndex < titleText.length) {
+                titleElement.innerHTML += titleText.charAt(titleIndex);
+                titleIndex++;
+                setTimeout(typeWriterTitle, typeSpeed);
+            } else {
+                setTimeout(typeWriterDesc, 400);
+            }
+        }
+        
+        function typeWriterDesc() {
+            if (descIndex < descText.length) {
+                descElement.innerHTML += descText.charAt(descIndex);
+                descIndex++;
+                setTimeout(typeWriterDesc, typeSpeed - 20);
+            }
+        }
+        
+        window.onload = () => {
+            typeWriterTitle();
+        };
+
+        // Scroll Reveal Logic using Intersection Observer
+        document.addEventListener("DOMContentLoaded", () => {
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15 
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const revealElements = document.querySelectorAll('.reveal');
+            revealElements.forEach(el => observer.observe(el));
+        });
+
+        // Rocket Cursor & Exhaust Trail Logic
+        const rocket = document.getElementById('rocket-cursor');
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let rocketX = window.innerWidth / 2;
+        let rocketY = window.innerHeight / 2;
+        let angle = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function createExhaust(x, y) {
+            const particle = document.createElement('div');
+            particle.className = 'exhaust-particle';
+            
+            // Randomize size slightly for an organic look
+            const size = 12 + Math.random() * 8;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            
+            // Random offset so it's a cloudy trail, not a perfect straight line
+            const offsetX = (Math.random() - 0.5) * 12;
+            const offsetY = (Math.random() - 0.5) * 12;
+            
+            particle.style.left = `${x + offsetX}px`;
+            particle.style.top = `${y + offsetY}px`;
+            
+            document.body.appendChild(particle);
+            
+            // Destroy particle after animation finishes
+            setTimeout(() => {
+                particle.remove();
+            }, 800); 
+        }
+
+        function animateRocket() {
+            const dx = mouseX - rocketX;
+            const dy = mouseY - rocketY;
+
+            rocketX += dx * 0.08;
+            rocketY += dy * 0.08;
+
+            // Check if the rocket is actively moving
+            if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+                // Math.atan2 returns angle in radians
+                const angleRad = Math.atan2(dy, dx);
+                // Convert to degrees for CSS rotation (offset by 45 for emoji tilt)
+                const targetAngle = angleRad * (180 / Math.PI);
+                angle = targetAngle + 45;
+
+                // Spawn exhaust particles slightly behind the center of the rocket
+                // Only spawn 60% of the time per frame to keep DOM lightweight but look like a thick trail
+                if (Math.random() > 0.4) {
+                    // Calculate the position behind the rocket
+                    const tailX = rocketX - Math.cos(angleRad) * 15;
+                    const tailY = rocketY - Math.sin(angleRad) * 15;
+                    createExhaust(tailX, tailY);
+                }
+            }
+
+            rocket.style.transform = `translate(calc(${rocketX}px - 50%), calc(${rocketY}px - 50%)) rotate(${angle}deg)`;
+            requestAnimationFrame(animateRocket);
+        }
+        animateRocket();
+
+        // Dynamic Starfield Logic
+        function spawnStar() {
+            const starContainer = document.getElementById('star-container');
+            const star = document.createElement('div');
+            star.className = 'dynamic-star';
+            
+            // Random position across the screen
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // Random size (between 1px and 3px)
+            const size = Math.random() * 2 + 1; 
+            
+            // Random lifespan (between 2 and 5 seconds)
+            const duration = Math.random() * 3000 + 2000; 
+            
+            star.style.left = `${x}px`;
+            star.style.top = `${y}px`;
+            star.style.width = `${size}px`;
+            star.style.height = `${size}px`;
+            star.style.animationDuration = `${duration}ms`;
+            
+            starContainer.appendChild(star);
+            
+            // Clean up the star from the DOM after it finishes twinkling
+            setTimeout(() => {
+                star.remove();
+            }, duration);
+        }
+
+        // Spawn a new star every 150ms
+        setInterval(spawnStar, 150);
+    </script>
+
+</body>
+</html>
